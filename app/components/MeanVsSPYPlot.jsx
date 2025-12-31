@@ -45,7 +45,7 @@ export default function MeanVsSPYPlot() {
     );
   });
 
-  // ---- mean cumulative return (simulations only) ----
+  // ---- mean cumulative return ----
   const meanReturns = rows.map((_, t) => {
     let sum = 0;
     for (let i = 0; i < simulationNames.length; i++) {
@@ -54,7 +54,6 @@ export default function MeanVsSPYPlot() {
     return sum / simulationNames.length;
   });
 
-  // ---- excess return = mean − SPY ----
   const excessReturns = meanReturns.map(
     (val, i) => val - seriesReturns["SPY"][i]
   );

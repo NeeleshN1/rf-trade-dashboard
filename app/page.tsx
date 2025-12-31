@@ -4,7 +4,7 @@ import { useState } from "react";
 import UnifiedPlot from "./components/UnifiedPlot";
 
 export default function Home() {
-  const [activeView, setActiveView] = useState<"all" | "mean" | "drawdown">("all");
+  const [activeView, setActiveView] = useState<"all" | "mean" | "drawdown">("mean");
   const [showMethods, setShowMethods] = useState(false);
 
   return (
@@ -30,18 +30,21 @@ export default function Home() {
 
         {/* Buttons */}
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-          <button onClick={() => setActiveView("all")} style={buttonStyle(activeView === "all")}>
-            All Simulations
-          </button>
           <button onClick={() => setActiveView("mean")} style={buttonStyle(activeView === "mean")}>
             Mean vs SPY
           </button>
+
           <button
             onClick={() => setActiveView("drawdown")}
             style={buttonStyle(activeView === "drawdown")}
           >
             Drawdown
           </button>
+
+          <button onClick={() => setActiveView("all")} style={buttonStyle(activeView === "all")}>
+            All Simulations
+          </button>
+
           <button onClick={() => setShowMethods(!showMethods)} style={buttonStyle(showMethods)}>
             Methods
           </button>

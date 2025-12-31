@@ -23,8 +23,6 @@ export default function UnifiedPlot({ view }: { view: ViewType }) {
     const allSeries = Object.keys(rows[0]).filter((k) => k !== "Date");
     const simulations = allSeries.filter((k) => k !== "SPY");
 
-    // IMPORTANT CHANGE #1:
-    // Use cumulative WEALTH directly (NO % here)
     const wealth: Record<string, number[]> = {};
     for (const name of allSeries) {
       wealth[name] = rows.map((r: any) => r[name]);
@@ -33,7 +31,6 @@ export default function UnifiedPlot({ view }: { view: ViewType }) {
     let traces: any[] = [];
     let titleText = "";
 
-    // ---------- ALL SIMULATIONS ----------
     // ---------- ALL SIMULATIONS ----------
     if (view === "all") {
       titleText = "Random Forest Portfolio Simulations";
@@ -46,17 +43,7 @@ export default function UnifiedPlot({ view }: { view: ViewType }) {
       );
 
       traces = [
-        // Individual simulations
-        ...simulations.map((name) => ({
-          x: dates,
-          y: wealth[name].map((v) => (v - 1) * 100),
-          type: "scatter",
-          mode: "lines",
-          name,
-          line: { width: 1 },
-        })),
-
-        // Mean strategy (BLACK)
+        // Mean strategy FIRST
         {
           x: dates,
           y: meanWealth.map((v) => (v - 1) * 100),
@@ -69,7 +56,7 @@ export default function UnifiedPlot({ view }: { view: ViewType }) {
           },
         },
 
-        // SPY
+        // SPY SECOND
         {
           x: dates,
           y: wealth.SPY.map((v) => (v - 1) * 100),
@@ -81,9 +68,18 @@ export default function UnifiedPlot({ view }: { view: ViewType }) {
             color: "#4C72B0",
           },
         },
+
+        // Individual simulations LAST
+        ...simulations.map((name) => ({
+          x: dates,
+          y: wealth[name].map((v) => (v - 1) * 100),
+          type: "scatter",
+          mode: "lines",
+          name,
+          line: { width: 1 },
+        })),
       ];
     }
-
 
     // ---------- MEAN VS SPY ----------
     if (view === "mean") {
@@ -115,12 +111,10 @@ export default function UnifiedPlot({ view }: { view: ViewType }) {
       ];
     }
 
-    // ---------- DRAWDOWN (FIXED) ----------
+    // ---------- DRAWDOWN ----------
     if (view === "drawdown") {
       titleText = "Drawdown Comparison";
 
-      // IMPORTANT CHANGE #2:
-      // Drawdown computed on WEALTH, not % returns
       const computeDrawdown = (w: number[]) => {
         let peak = w[0];
         return w.map((v) => {
@@ -158,8 +152,8 @@ export default function UnifiedPlot({ view }: { view: ViewType }) {
     return {
       data: traces,
       layout: {
-        title: { 
-          text: titleText, 
+        title: {
+          text: titleText,
           x: 0.5,
           y: 0.92,
           xanchor: "center",
@@ -168,9 +162,10 @@ export default function UnifiedPlot({ view }: { view: ViewType }) {
         xaxis: { type: "date", title: { text: "Date" } },
         yaxis: {
           title: {
-            text: view === "drawdown"
-              ? "Drawdown (%)"
-              : "Cumulative Return (%)",
+            text:
+              view === "drawdown"
+                ? "Drawdown (%)"
+                : "Cumulative Return (%)",
           },
           ticksuffix: "%",
         },
@@ -191,7 +186,7 @@ export default function UnifiedPlot({ view }: { view: ViewType }) {
         layout={layout}
         style={{ width: "100%", height: "550px" }}
         config={{
-          responsive: false, // prevents flicker
+          responsive: false,
         }}
       />
     </div>

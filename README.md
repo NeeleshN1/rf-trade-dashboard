@@ -12,6 +12,10 @@ It is designed to display:
 
 ---
 
+## Demo Image
+
+![Equity Trading Engine Dashboard](Equity%20Trading%20Engine%20Dashboard.png)
+
 ## Overview
 
 The backend engine:
